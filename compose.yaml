@@ -1,0 +1,24 @@
+# The analyst's Postgres. Langfuse has its own compose files in langfuse/, which `bun run setup`
+# starts only when no Langfuse already answers on this machine.
+name: langfuse-observability-workshop
+
+services:
+  products-db:
+    image: pgvector/pgvector:0.8.1-pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: workshop
+      POSTGRES_PASSWORD: workshop
+      POSTGRES_DB: workshop
+    ports:
+      - 127.0.0.1:5437:5432
+    volumes:
+      - products_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U workshop"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  products_db:

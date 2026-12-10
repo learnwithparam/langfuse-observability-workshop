@@ -1,0 +1,34 @@
+{
+  "name": "langfuse-observability-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "13-marketplace-analyst"
+  ],
+  "scripts": {
+    "setup": "bun scripts/setup.ts",
+    "dev": "bun scripts/dev.ts",
+    "seed": "bun run --cwd 13-marketplace-analyst seed",
+    "check": "bun scripts/check.ts",
+    "traffic": "bun run --cwd 13-marketplace-analyst traffic",
+    "metrics": "bun run --cwd 13-marketplace-analyst metrics",
+    "team-chat": "docker compose up -d --wait --force-recreate team-chat",
+    "prove": "bun --env-file=.env scripts/prove.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.10",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.63.0",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@bootcamp/model": "workspace:*",
+    "@bootcamp/products": "workspace:*",
+    "ai": "7.0.181"
+  }
+}

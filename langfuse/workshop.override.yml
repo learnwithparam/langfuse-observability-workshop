@@ -1,0 +1,25 @@
+# The workshop's Langfuse: one project, one login, on port 5174. The values match
+# agentic-ai-buildcamp's, so one stack on a laptop serves both repos.
+services:
+  langfuse-worker:
+    environment:
+      # The worker checks the address again when it sends.
+      LANGFUSE_WEBHOOK_WHITELISTED_HOST: team-chat
+  langfuse-web:
+    environment:
+      LANGFUSE_INIT_ORG_ID: workshop
+      LANGFUSE_INIT_ORG_NAME: Workshop
+      LANGFUSE_INIT_PROJECT_ID: hcp-medinfo
+      LANGFUSE_INIT_PROJECT_NAME: Workshop
+      LANGFUSE_INIT_PROJECT_PUBLIC_KEY: pk-lf-workshop
+      LANGFUSE_INIT_PROJECT_SECRET_KEY: sk-lf-workshop
+      LANGFUSE_INIT_USER_EMAIL: learner@workshop.local
+      LANGFUSE_INIT_USER_NAME: Learner
+      LANGFUSE_INIT_USER_PASSWORD: workshop-password
+      AUTH_DISABLE_SIGNUP: "true"
+      # Port 3000 is often taken by another dev server, so Langfuse uses 5174 on the host.
+      NEXTAUTH_URL: http://localhost:5174
+      # Alerts may be sent to Team Chat, a container on this network. Web checks the address when you save it.
+      LANGFUSE_WEBHOOK_WHITELISTED_HOST: team-chat
+    ports: !override
+      - 127.0.0.1:5174:3000

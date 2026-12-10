@@ -1,0 +1,23 @@
+name: check
+
+# Offline only: types, lint and the learner pages. No model key, no database, no paid call.
+# The full gate (bun run check) also needs Postgres, so it runs on a laptop.
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - name: Types, lint and learner pages
+        run: bun scripts/check.ts --offline

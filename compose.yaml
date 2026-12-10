@@ -20,5 +20,35 @@ services:
       timeout: 3s
       retries: 20
 
+  # A small chat that stands in for Slack. It runs on Langfuse's network, on port 80, because
+  # Langfuse only sends webhooks to port 80 or 443.
+  team-chat:
+    image: oven/bun:1.4.4
+    restart: unless-stopped
+    working_dir: /app/team-chat
+    command: ["bun", "run", "server.ts"]
+    environment:
+      PORT: "80"
+      CHAT_DATA: /data
+      LANGFUSE_BASE_URL: http://langfuse-web:3000
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_TRACING_ENVIRONMENT: ${LANGFUSE_TRACING_ENVIRONMENT:-observability}
+      TEAM_CHAT_WEBHOOK_SECRET: ${TEAM_CHAT_WEBHOOK_SECRET:-}
+    volumes:
+      - ./team-chat:/app/team-chat:ro
+      - ./packages/signals:/app/packages/signals:ro
+      - ./packages/ui/tokens.css:/app/packages/ui/tokens.css:ro
+      - team_chat_data:/data
+    ports:
+      - 127.0.0.1:3133:80
+    networks: [langfuse]
+
+networks:
+  langfuse:
+    name: langfuse_default
+    external: true
+
 volumes:
   products_db:
+  team_chat_data:

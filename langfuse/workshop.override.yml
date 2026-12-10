@@ -5,6 +5,8 @@ services:
     environment:
       # The worker checks the address again when it sends.
       LANGFUSE_WEBHOOK_WHITELISTED_HOST: team-chat
+      # The worker writes the links inside an alert, so it needs the address you open in a browser.
+      NEXTAUTH_URL: http://localhost:5174
   langfuse-web:
     environment:
       LANGFUSE_INIT_ORG_ID: workshop

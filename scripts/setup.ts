@@ -54,6 +54,19 @@ async function reuseKeys() {
   if (existsSync(theirs)) copyFileSync(theirs, mine);
 }
 
+// Before 4.95.0 the New Alert form crashes as soon as you pick a filter value. A copy pulled
+// earlier stays on this machine until you pull again.
+async function warnIfOld(health: string) {
+  const { version } = (await (await fetch(health, { signal: AbortSignal.timeout(2_000) })).json()) as {
+    version: string;
+  };
+  if (Bun.semver.order(version, "4.95.0") >= 0) return;
+  console.warn(
+    `Langfuse ${version} is too old to create alerts with filters. Update it with:\n` +
+      `  docker compose ${COMPOSE.join(" ")} pull && bun run setup`,
+  );
+}
+
 // A Langfuse already running on this machine is used as it is, with one change: it must be allowed to
 // send a webhook to Team Chat. Compose restarts web and worker only when that setting is new.
 async function langfuse() {
@@ -67,7 +80,10 @@ async function langfuse() {
     await $`docker compose ${COMPOSE} up -d --no-deps langfuse-web langfuse-worker`;
   } else await $`docker compose ${COMPOSE} up -d`;
   for (let attempt = 0; attempt < 90; attempt++) {
-    if ((await answers(health)) && (await answers(ready))) return console.log("Langfuse is ready.");
+    if ((await answers(health)) && (await answers(ready))) {
+      await warnIfOld(health);
+      return console.log("Langfuse is ready.");
+    }
     await Bun.sleep(2_000);
   }
   throw new Error("Langfuse did not start. Run `docker compose -f langfuse/docker-compose.yml logs`.");

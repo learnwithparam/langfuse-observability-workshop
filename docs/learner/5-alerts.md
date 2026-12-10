@@ -153,7 +153,7 @@ Expect: `Spend spike` arrives within a few minutes. It arrives only when it was 
 
 **Question:** Your webhook failed five times in a row. Langfuse turned it off. Where do you turn it on again?
 
-**Answer:** On the Automations page in Langfuse, open the webhook and turn it on again.
+**Answer:** First make Team Chat answer again. Then open the Automations page in Langfuse and turn the webhook's trigger back on.
 
 **Question:** Which of the three alerts stays silent when the database right is lost? Why?
 

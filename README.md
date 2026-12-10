@@ -113,7 +113,9 @@ We ran this on 10 Dec 2026 with Claude models and Langfuse 4.92.0 on one laptop.
 | 95 out of 100 answers arrived within | 15.6 seconds |
 | `Customers unhappy` arrived after the outage started | 1 minute 36 seconds |
 | `Answers failing` arrived after the outage started | 2 minutes 5 seconds |
-| `Spend spike` arrived after we saved it, with the line already crossed | 22 seconds |
+| One run of `bun run traffic -- --burst 60` | US$0.99, in under 3 minutes |
+| `Spend spike` warning arrived after the burst started | 2 minutes 21 seconds |
+| `Spend spike` alert arrived after the burst started | 3 minutes 21 seconds |
 
 The outage drill takes away the analyst's right to read the database. Every request still succeeds, so no error count moves. Only the two scores show it.
 

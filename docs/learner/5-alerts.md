@@ -100,7 +100,7 @@ One customer sends 60 questions. This is paid, about US$1.
 bun run traffic -- --burst 60
 ```
 
-Expect: `Spend spike` arrives, if it was not already in the alert state.
+Expect: `Spend spike` arrives within about 4 minutes. It arrives only when it was not already in the alert state, so leave an hour after your last big run.
 
 ## The same webhook, a real channel
 

@@ -7,7 +7,8 @@
     "setup": "bun --env-file=../.env agent/load-data.ts",
     "seed": "bun --env-file=../.env agent/seed.ts",
     "traffic": "bun --env-file=../.env agent/traffic.ts",
-    "metrics": "bun --env-file=../.env agent/metrics.ts"
+    "metrics": "bun --env-file=../.env agent/metrics.ts",
+    "prove": "bun --env-file=../.env agent/prove.ts"
   },
   "dependencies": {
     "@bootcamp/auth": "workspace:*",

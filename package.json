@@ -15,7 +15,7 @@
     "traffic": "bun run --cwd 13-marketplace-analyst traffic",
     "metrics": "bun run --cwd 13-marketplace-analyst metrics",
     "team-chat": "docker compose up -d --wait --force-recreate team-chat",
-    "prove": "bun --env-file=.env scripts/prove.ts"
+    "prove": "bun run --cwd 13-marketplace-analyst prove"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

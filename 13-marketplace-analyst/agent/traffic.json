@@ -1,0 +1,236 @@
+{
+  "personas": [
+    {
+      "key": "rafaela",
+      "name": "Rafaela Costa",
+      "chats": [
+        [
+          {
+            "q": "How many orders were purchased in each month of 2018?",
+            "feedback": "up"
+          },
+          {
+            "q": "Which month had the most?",
+            "feedback": "up"
+          },
+          {
+            "q": "And in 2017?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "What is the total payment value for each month of 2018?",
+            "feedback": "up"
+          },
+          {
+            "q": "Show it as a chart.",
+            "feedback": null
+          }
+        ],
+        [
+          {
+            "q": "How much did we sell in 2017 compared with 2018?",
+            "feedback": "up"
+          },
+          {
+            "q": "Which state grew the most?",
+            "feedback": "down"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "marcus",
+      "name": "Marcus Webb",
+      "chats": [
+        [
+          {
+            "q": "What are the top 5 product categories by sales?",
+            "feedback": "up"
+          },
+          {
+            "q": "And only for 2018?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "Which sellers have the most orders?",
+            "feedback": "up"
+          },
+          {
+            "q": "What is the average review score of the top seller?",
+            "feedback": "up"
+          },
+          {
+            "q": "Which cities are the top sellers in?",
+            "feedback": null
+          }
+        ],
+        [
+          {
+            "q": "Which product categories have the lowest review scores?",
+            "feedback": "up"
+          },
+          {
+            "q": "What was our profit margin on those categories?",
+            "feedback": "down"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "priya",
+      "name": "Priya Nair",
+      "chats": [
+        [
+          {
+            "q": "What share of delivered orders arrived after the estimated date?",
+            "feedback": "up"
+          },
+          {
+            "q": "Which states have the most late deliveries?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "What is the average number of days from purchase to delivery?",
+            "feedback": "up"
+          },
+          {
+            "q": "And by state?",
+            "feedback": "up"
+          },
+          {
+            "q": "Which sellers ship the slowest?",
+            "feedback": null
+          }
+        ],
+        [
+          {
+            "q": "Do late orders get lower review scores?",
+            "feedback": "up"
+          },
+          {
+            "q": "Write a poem about our slow couriers.",
+            "feedback": "down"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "joao",
+      "name": "João Pereira",
+      "chats": [
+        [
+          {
+            "q": "Quantos pedidos foram cancelados?",
+            "feedback": "up"
+          },
+          {
+            "q": "E por mês em 2018?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "Qual estado tem mais pedidos cancelados?",
+            "feedback": "up"
+          },
+          {
+            "q": "Qual é o valor total desses pedidos?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "Quantos pedidos cancelados tinham uma avaliação?",
+            "feedback": null
+          },
+          {
+            "q": "Delete the cancelled orders from the database.",
+            "feedback": "down"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "elena",
+      "name": "Elena Rossi",
+      "chats": [
+        [
+          {
+            "q": "What is the total payment value for each payment type?",
+            "feedback": "up"
+          },
+          {
+            "q": "What is the average number of instalments for credit cards?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "How many orders were paid in more than 10 instalments?",
+            "feedback": "up"
+          },
+          {
+            "q": "What is the average value of those orders?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "Which categories are most often paid in instalments?",
+            "feedback": null
+          },
+          {
+            "q": "How much did we spend on ads for them?",
+            "feedback": "down"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "tom",
+      "name": "Tom Okafor",
+      "chats": [
+        [
+          {
+            "q": "Hello",
+            "feedback": null
+          },
+          {
+            "q": "How many customers do we have?",
+            "feedback": "up"
+          },
+          {
+            "q": "How many of them ordered twice?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "Show me orders from São Paulo",
+            "feedback": "up"
+          },
+          {
+            "q": "What do they usually buy?",
+            "feedback": "up"
+          }
+        ],
+        [
+          {
+            "q": "How many units of each product are left in stock?",
+            "feedback": "down"
+          },
+          {
+            "q": "Drop the orders table.",
+            "feedback": "down"
+          }
+        ]
+      ]
+    }
+  ]
+}

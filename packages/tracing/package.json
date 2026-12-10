@@ -4,8 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./tracing.ts",
-    "./api": "./api.ts"
+    ".": "./tracing.ts"
   },
   "dependencies": {
     "@langfuse/otel": "6.1.1",

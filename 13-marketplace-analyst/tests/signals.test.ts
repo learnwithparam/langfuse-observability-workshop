@@ -4,8 +4,10 @@ import { eq } from "drizzle-orm";
 import type { askAnalyst } from "../agent/agent";
 import { converse } from "../agent/converse";
 import { type FeedbackScore, recordFeedback } from "../agent/feedback";
+import { cutAccess, restoreAccess } from "../agent/outage";
 import { scoresFor } from "../agent/signals";
 import { db, openConversation, saveMessage } from "../db/queries";
+import { runSelect } from "../db/readonly";
 import { conversations } from "../db/schema";
 import { OVER_BUDGET } from "../rules/replies";
 import type { Query } from "../rules/result";
@@ -67,4 +69,15 @@ test("the browser gets the id the answer is saved under, with who asked", async 
   // The save runs when the stream closes.
   await Bun.sleep(100);
   expect(await recordFeedback(shownId, "owner", true, async () => {})).toBe(true);
+});
+
+test("the drill's outage stops the analyst reading, and is undone", async () => {
+  const count = "select count(*) from marketplace.orders";
+  try {
+    await cutAccess();
+    await expect(runSelect(count)).rejects.toThrow(/permission denied/);
+  } finally {
+    await restoreAccess();
+  }
+  expect((await runSelect(count)).rows.length).toBe(1);
 });

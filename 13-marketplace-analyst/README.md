@@ -47,5 +47,6 @@ flowchart LR
 | `agent/signals.ts` | The two scores code writes on every question |
 | `agent/feedback.ts` | The score a person writes with Helpful or Not helpful |
 | `agent/traffic.ts` | Simulated customers, for data to watch |
+| `agent/outage.ts` | The drill's incident: the analyst loses its read access, then gets it back |
 | `agent/metrics.ts` | The numbers read back through the Metrics API |
 | `../packages/signals/signals.ts` | The score names and the three alerts |

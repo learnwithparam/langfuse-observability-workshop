@@ -44,9 +44,9 @@ async function forget() {
   await db.execute(sql`delete from "user" where email like ${`%@${SEED_DOMAIN}`}`);
 }
 
-async function signUp(key: string, name: string): Promise<string> {
+export async function signUp(key: string, name: string, domain = SEED_DOMAIN): Promise<string> {
   const { user } = await auth.api.signUpEmail({
-    body: { name, email: `${key}@${SEED_DOMAIN}`, password: SEED_PASSWORD },
+    body: { name, email: `${key}@${domain}`, password: SEED_PASSWORD },
     headers: new Headers({ host: HOST }),
   });
   return user.id;

@@ -15,19 +15,21 @@
 
 ## 2. Picture & Mental Model
 
-This is the path you build. Each box on the right is something you read in Langfuse.
+<!-- canvas -->
+![Follow one question from the chat to Langfuse.](../images/canvas/follow-one-question-from-the-chat-to-langfuse.svg)
 
-```mermaid
-flowchart LR
-  U[Person in the chat] --> A[Analyst: one trace with session, user and tags]
-  A --> G[Model calls: tokens and cost]
-  A --> S[Code scores: answered, sql_repairs]
-  U -- Helpful or Not helpful --> F[Score: user_feedback]
-  A & G & S & F --> L[(Langfuse)]
-  L --> T[Topics]
-  L --> D[Dashboard and Metrics API]
-  L --> AL[Alert] -- signed webhook --> TC[Team Chat]
-```
+> **Shows:** One question goes from the chat to the analyst, then to Langfuse, with the scores and the click.
+<!-- /canvas -->
+
+This is the path you build. Follow one question from the chat to Langfuse.
+
+| Piece | What it shows | Why you check it |
+|---|---|---|
+| Analyst | The app. One question makes one trace. | The trace should name the customer and the chat. |
+| Model calls | Each call to the AI model | They hold the tokens and the cost. |
+| Code scores | Checks your code sets on each answer | They say if the answer worked. |
+| Helpful or Not helpful | The seller's click on an answer | It tells you if the seller was happy. |
+| Langfuse | The place where every trace lands | You read the traces here. |
 
 A trace answers "what happened in this run". It answers "who" and "which chat" only if your code says so.
 
@@ -39,6 +41,8 @@ Follow [Run it](../../README.md#run-it) in the README. Then open http://localhos
 
 Expect: you see the chat of the marketplace analyst.
 
+**Fix if stuck:** If the page does not open, check that Docker is running. Then run the setup again.
+
 ### Step 2: Take the customer and the chat off the trace
 
 Open `13-marketplace-analyst/agent/agent.ts`. Find `askAnalyst`. Delete these two lines and save.
@@ -48,7 +52,11 @@ Open `13-marketplace-analyst/agent/agent.ts`. Find `askAnalyst`. Delete these tw
     userId: who.userId,
 ```
 
-This is how many apps look on their first day. The model calls are recorded, and nothing says who made them.
+This is how many apps look on their first day. The model calls are recorded. Nothing says who made them.
+
+Expect: the file saves, and `askAnalyst` no longer names the chat or the customer.
+
+**Fix if stuck:** If the app still shows the old code, stop it and start it again.
 
 ### Step 3: Ask two questions
 
@@ -56,11 +64,15 @@ Ask `How many orders were delivered in 2017?`. Then ask `And in 2018?` in the sa
 
 Expect: two answers.
 
+**Fix if stuck:** If a question gets no answer, check that the app runs at http://localhost:3132 and that your keys are in `.env`.
+
 ### Step 4: Look for yourself in Langfuse
 
 Open http://localhost:5174. Open **Tracing** and pick your newest trace. Then open **Sessions** and **Users**.
 
-Expect: both traces are there with their steps and cost. Neither one names a user or a session, so Sessions and Users do not list your chat.
+Expect: both traces are there, with their steps and cost. Neither one names a user or a session. So Sessions and Users do not list your chat.
+
+**Fix if stuck:** If no trace shows, wait a minute and refresh. If none shows, check that you asked both questions.
 
 ## 4. Code Pointer
 
@@ -69,4 +81,6 @@ Expect: both traces are there with their steps and cost. Neither one names a use
 
 ## 5. Self-Check
 
-- A seller says "your answers were wrong this morning". Which of these can you do now: find their chat, add up their cost, or neither?
+**Question:** A seller says "your answers were wrong this morning". Which of these can you do now: find their chat, add up their cost, or neither?
+
+**Answer:** Neither, yet. The traces do not name a customer or a chat, so you cannot find them or add up their cost.

@@ -21,6 +21,12 @@ const steps: { name: string; offline: boolean; run: () => Promise<unknown> }[] =
     offline: true,
     run: () => $`node scripts/plain-rules.mjs README.md docs/learner/*.md`,
   },
+  // A copy from learnwithparam/teach. Sentence length, paragraph length, grade and the five-part lesson shape.
+  {
+    name: "Learner pages",
+    offline: true,
+    run: () => $`node scripts/learner-clarity.mjs`,
+  },
   // A copy from learnwithparam/teach. The first lesson page names the app before the problem.
   {
     name: "First page app",

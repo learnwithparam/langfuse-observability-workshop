@@ -14,6 +14,12 @@
 
 ## 2. Picture & Mental Model
 
+<!-- canvas -->
+![Score each run to watch quality.](../images/canvas/score-each-run-to-watch-quality.svg)
+
+> **Shows:** Langfuse measures cost and speed. Your code and the click add the quality to each trace.
+<!-- /canvas -->
+
 | Number | Who sets it |
 |---|---|
 | Count, cost, tokens, time | Langfuse measures these by itself |
@@ -23,6 +29,13 @@
 
 No model judges the answers here. Code scores are cheap, so they can cover every run.
 
+| Piece | What it shows | Why you check it |
+|---|---|---|
+| Home | Traces, cost and speed, with no code from you | It is the first place to look. |
+| Score | A value attached to one trace | It tells you if one answer worked. |
+| Dashboard | Your widgets on one page | It shows cost, speed and quality together. |
+| Metrics command | The same numbers, in your terminal | It matches the dashboard for the same range. |
+
 ## 3. Hands-On Steps
 
 ### Step 1: Read what you get for free
@@ -30,6 +43,8 @@ No model judges the answers here. Code scores are cheap, so they can cover every
 Open **Home** in Langfuse. Set **Env** to `observability`.
 
 Expect: traces, model cost and cost by model, with no code from you.
+
+**Fix if stuck:** If Home shows nothing, check that **Env** is set to `observability`. Then ask one question in the app.
 
 ### Step 2: Give a verdict
 
@@ -42,6 +57,8 @@ Ask a question in the app. Under the answer, click **Not helpful**.
 Open the newest trace in Langfuse and pick **Scores**.
 
 Expect: `answered`, `sql_repairs` and `user_feedback`.
+
+**Fix if stuck:** If `user_feedback` is missing, click the button again, then refresh the trace.
 
 ### Step 3: Build the dashboard
 
@@ -65,6 +82,10 @@ For each widget, click **Add your first widget** or **Add widget**, and pick the
 
 > **Shows:** Cost, speed and quality of the analyst on one page.
 
+Expect: the dashboard shows seven widgets, one for each row of the table.
+
+**Fix if stuck:** If a widget is empty, check that its **Where** filter matches the name in the table.
+
 ### Step 4: Read the same numbers from code
 
 ```bash
@@ -72,6 +93,8 @@ bun run metrics -- --hours 24
 ```
 
 Expect: questions, cost, cost for one question, p95 answer time, the two rates and the top customers.
+
+**Fix if stuck:** If the command prints no numbers, ask a few questions first, then run it again.
 
 The numbers match the dashboard for the same range. Use this when you want a number in your own tool.
 
@@ -84,5 +107,10 @@ The numbers match the dashboard for the same range. Use this when you want a num
 
 ## 5. Self-Check
 
-- Which score of your own app can code set, with no model?
-- The answered rate is fine and the helpful rate drops. What does that tell you?
+**Question:** Which score of your own app can code set, with no model?
+
+**Answer:** `answered` and `sql_repairs`. Your code sets both on every data question. A person sets `user_feedback`.
+
+**Question:** The answered rate is fine and the helpful rate drops. What does that tell you?
+
+**Answer:** The app runs without errors, but people find the answers less useful. Read the traces that got Not helpful.

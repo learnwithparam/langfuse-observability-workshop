@@ -136,3 +136,4 @@ It checks the types, the code style, the tests and the writing. It also checks t
 - A webhook must use port 80 or 443. A private address must be on the allowed list, and `bun run setup` adds Team Chat to it.
 - Topics needs an embedding model, which Anthropic does not offer. It uses your OpenRouter key.
 - Team Chat keeps its messages in a local file and has no sign-in. It is a demo.
+- Normal traffic can post a short `Answers failing` warning. Some questions reach the app's spending limit and count as unanswered. In our run that was 8 of 186 saved answers.

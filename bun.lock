@@ -30,11 +30,11 @@
         "@bootcamp/db": "workspace:*",
         "@bootcamp/model": "workspace:*",
         "@bootcamp/products": "workspace:*",
+        "@bootcamp/signals": "workspace:*",
         "@bootcamp/tracing": "workspace:*",
         "@bootcamp/ui": "workspace:*",
         "@langchain/core": "1.5.1",
         "@langchain/langgraph": "1.7.5",
-        "@langfuse/client": "6.1.1",
         "@langfuse/tracing": "6.1.1",
         "ai": "7.0.181",
         "better-auth": "1.7.23",
@@ -91,11 +91,17 @@
       "name": "@bootcamp/products",
       "version": "0.1.0",
     },
+    "packages/signals": {
+      "name": "@bootcamp/signals",
+      "version": "0.1.0",
+    },
     "packages/tracing": {
       "name": "@bootcamp/tracing",
       "version": "0.1.0",
       "dependencies": {
         "@bootcamp/model": "workspace:*",
+        "@bootcamp/signals": "workspace:*",
+        "@langfuse/client": "6.1.1",
         "@langfuse/otel": "6.1.1",
         "@langfuse/vercel-ai-sdk": "6.1.1",
         "@opentelemetry/api": "1.10.0",
@@ -201,6 +207,8 @@
     "@bootcamp/model": ["@bootcamp/model@workspace:packages/model"],
 
     "@bootcamp/products": ["@bootcamp/products@workspace:packages/products"],
+
+    "@bootcamp/signals": ["@bootcamp/signals@workspace:packages/signals"],
 
     "@bootcamp/tracing": ["@bootcamp/tracing@workspace:packages/tracing"],
 

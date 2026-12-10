@@ -3,7 +3,7 @@ import { createUIMessageStream, type UIMessage, type UIMessageStreamWriter } fro
 import { messagesOf, openConversation, saveMessage } from "../db/queries";
 import { recentTurns, type StoredMessage, textOf } from "../rules/message";
 import { type AnalystData, type Step, withStep } from "../rules/parts";
-import { askAnalyst, type Event } from "./agent";
+import { askAnalyst, type Event, type Surface, type Who } from "./agent";
 
 // One turn of a chat: save the question, stream the graph's work as typed parts, save the answer.
 // The route and the seed both call this.
@@ -29,19 +29,31 @@ function screen(writer: Writer) {
   return { tell, finish: () => timeline(Math.round((Date.now() - started) / 1000)) };
 }
 
-async function answerInto(writer: Writer, question: string, history: string) {
+type Ask = typeof askAnalyst;
+
+async function answerInto(writer: Writer, question: string, history: string, who: Who, ask: Ask) {
+  // Carries the saved message's id to the browser, so feedback names the same message.
+  writer.write({ type: "start" });
   const { tell, finish } = screen(writer);
-  const done = await askAnalyst(question, history, tell);
+  const done = await ask(question, history, tell, who);
   writer.write({ type: "text-start", id: "answer" });
   writer.write({ type: "text-delta", id: "answer", delta: done.answer });
   writer.write({ type: "text-end", id: "answer" });
   writer.write({ type: "data-template", id: "template", data: { template: done.answerTemplate } });
   if (done.chart) writer.write({ type: "data-chart", id: "chart", data: done.chart });
+  // Saved with the answer, so a click on Helpful can find the trace it is about.
+  writer.write({ type: "data-trace", id: "trace", data: { traceId: done.traceId } });
   finish();
 }
 
 // Returns null when the conversation belongs to someone else.
-export async function converse(conversationId: string, userId: string, message: StoredMessage) {
+export async function converse(
+  conversationId: string,
+  userId: string,
+  message: StoredMessage,
+  surface: Surface = "chat",
+  ask: Ask = askAnalyst,
+) {
   const question = textOf(message);
   if (!(await openConversation(conversationId, userId, question))) return null;
   const history = recentTurns(await messagesOf(conversationId, userId));
@@ -49,7 +61,8 @@ export async function converse(conversationId: string, userId: string, message: 
   return createUIMessageStream<AnalystMessage>({
     generateId: randomUUID,
     originalMessages: [],
-    execute: ({ writer }) => answerInto(writer, question, history),
+    execute: ({ writer }) =>
+      answerInto(writer, question, history, { sessionId: conversationId, userId, surface }, ask),
     onError: (error) => {
       console.error("marketplace-analyst reply failed", error);
       return FAILED;

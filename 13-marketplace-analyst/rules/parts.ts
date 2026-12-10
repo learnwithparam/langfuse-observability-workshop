@@ -29,6 +29,8 @@ export type AnalystData = {
   chart: Chart;
   // The answer as the model wrote it, slots unfilled. Only this goes back to a model as history.
   template: { template: string };
+  // The Langfuse trace of this answer.
+  trace: { traceId: string };
 };
 
 // A step that reports again replaces its earlier line.

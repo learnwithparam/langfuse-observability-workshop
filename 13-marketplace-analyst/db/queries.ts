@@ -52,3 +52,13 @@ export async function saveMessage(conversationId: string, message: StoredMessage
     .onConflictDoUpdate({ target: [messages.conversationId, messages.id], set: { message } });
   await db.update(conversations).set({ updatedAt: new Date() }).where(eq(conversations.id, conversationId));
 }
+
+// One saved message, only when it is in the user's own chat.
+export async function messageOf(id: string, userId: string): Promise<StoredMessage | null> {
+  const [row] = await db
+    .select({ message: messages.message })
+    .from(messages)
+    .innerJoin(conversations, eq(conversations.id, messages.conversationId))
+    .where(and(eq(messages.id, id), eq(conversations.userId, userId)));
+  return row?.message ?? null;
+}

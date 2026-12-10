@@ -26,25 +26,26 @@ It is a map, not a count you can alert on. Use it to decide what to read.
 
 ### Step 2: Set up Topics
 
-Open **Topics** and start the setup. Pick these values.
+Open **Topics** and click **Set up topics**. The setup has three parts.
 
-| Setting | Value |
-|---|---|
-| Facets | Intent, Sentiment, Outcome, Issues |
-| Connection | `topics` |
-| Summaries | `anthropic/claude-haiku-5.5` |
-| Embeddings | `openai/text-embedding-3-small`, 1024 dimensions |
-| Grouping | `anthropic/claude-sonnet-5.5` |
-| Filter | `env:observability` |
-| Sampling | 100% |
+| Part | Setting | Value |
+|---|---|---|
+| 1 | Facets | Intent, Sentiment, Outcome, Issues |
+| 1 | Connection | `topics` |
+| 1 | Summaries | `anthropic/claude-haiku-5.5` |
+| 1 | Embeddings | `openai/text-embedding-3-small` |
+| 1 | Grouping | `anthropic/claude-sonnet-5.5` |
+| 2 | Filter | `env:observability` |
+| 2 | Sampling rate | 100% |
+| 3 | Name | `Analyst questions` |
 
-Give the map the name `Analyst questions`. The embedding setting cannot change later without starting again.
+The embedding model cannot change later without starting again.
 
-The setup page shows an estimate first. Ours was about US$0.88 for each 1000 traces, paid to OpenRouter.
+In the last part, click **Estimate cost**. Ours was about US$0.88 for each 1000 traces, paid to OpenRouter. Then click **Start analyzing**.
 
 ### Step 3: Read Outcome first
 
-The first groups need a few minutes. Open the **Outcome** facet.
+The first groups need a few minutes. Open the **Outcome** tab and pick the **Treemap** view.
 
 ![The Outcome map in Langfuse Topics, with groups such as refused requests and permission errors](../images/topics-outcome.png)
 

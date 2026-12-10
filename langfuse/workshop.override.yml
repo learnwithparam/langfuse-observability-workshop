@@ -2,12 +2,26 @@
 # agentic-ai-buildcamp's, so one stack on a laptop serves both repos.
 services:
   langfuse-worker:
+    # The worker loads the model prices once, as it starts. On a new or upgraded Langfuse the database is
+    # ready only when web is. Starting early leaves no prices, and the gateway then refuses every model.
+    depends_on:
+      langfuse-web:
+        condition: service_healthy
     environment:
       # The worker checks the address again when it sends.
       LANGFUSE_WEBHOOK_WHITELISTED_HOST: team-chat
       # The worker writes the links inside an alert, so it needs the address you open in a browser.
       NEXTAUTH_URL: http://localhost:5174
   langfuse-web:
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://'+require('os').hostname()+':3000/api/public/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))
+      interval: 3s
+      timeout: 5s
+      retries: 100
     environment:
       LANGFUSE_INIT_ORG_ID: workshop
       LANGFUSE_INIT_ORG_NAME: Workshop

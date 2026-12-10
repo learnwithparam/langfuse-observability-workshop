@@ -103,7 +103,7 @@ The first one uses a number that Langfuse measures by itself. The second uses a 
 
 ## What we measured
 
-We ran this on 10 Dec 2026 with Claude models and Langfuse 4.92.0 on one laptop.
+We ran this on 10 Dec 2026 with Claude models on one laptop. The first runs used Langfuse 4.92.0. We then moved to 4.95.0 and ran `bun run prove`, the setup and an outage again.
 
 | What | Result |
 |---|---|
@@ -132,7 +132,7 @@ It checks the types, the code style, the tests and the writing. It also checks t
 ## Limits
 
 - Langfuse has no public API for alerts or webhooks, so you create them on screen.
-- The New Alert form in Langfuse 4.92.0 crashes when you pick a filter value. Use 4.95.0 or newer. `bun run setup` warns you.
+- The course pins Langfuse 4.95.0. `bun run setup` moves a Langfuse already running on your machine to it and keeps its data.
 - A webhook must use port 80 or 443. A private address must be on the allowed list, and `bun run setup` adds Team Chat to it.
 - Topics needs an embedding model, which Anthropic does not offer. It uses your OpenRouter key.
 - Team Chat keeps its messages in a local file and has no sign-in. It is a demo.

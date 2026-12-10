@@ -20,23 +20,23 @@ An alert has a state: OK, warning or alert. Langfuse sends a message when the st
 
 Each message carries a signature. Team Chat makes the same code from the secret and compares the two. A message with a wrong code is refused, so a stranger cannot post a false alarm.
 
-You need Langfuse 4.95.0 or newer for this page. In 4.92.0 the New Alert form crashes when you pick a filter value.
+This page needs Langfuse 4.95.0. `bun run setup` brings a Langfuse that is already running up to that version.
 
 ## 3. Hands-On Steps
 
 ### Step 1: Open the new alert form
 
-In Langfuse, open **Alerts** and click **New Alert**.
+In Langfuse, open **Alerts** and click **Create Alert**. When you already have an alert, the button reads **New Alert**.
 
 ### Step 2: Add the webhook
 
-Under **Notifications**, click **Automation** and pick **Webhook**. Name it `team-chat #analyst-alerts`. The form wants `https`, so enter `https://team-chat/hooks/langfuse` for now. Save it.
+Under **Notifications**, click **Automation** and pick **Webhook**. Name it `team-chat #analyst-alerts`. The address box adds `https://` itself, so type `team-chat/hooks/langfuse`. Click **Create automation**.
 
-Expect: Langfuse shows a secret one time. Copy it.
+Expect: Langfuse shows a secret one time. Copy it, then click **Done**.
 
 ### Step 3: Fix the address
 
-Open the **Automations** page, pick your webhook and click **Edit**. Change the address to `http://team-chat/hooks/langfuse` and save. Team Chat runs on your machine and has no certificate.
+Open the [Automations page](http://localhost:5174/project/hcp-medinfo/automations), pick your webhook and click **Edit**. Change the address to `http://team-chat/hooks/langfuse` and save. The form still says it allows only `https`, but it saves. Team Chat runs on your machine and has no certificate.
 
 ![The webhook automation in Langfuse with its address and the signature header](../images/automation.png)
 
@@ -62,11 +62,11 @@ Create them with the values in [the alert table](../../README.md#the-three-alert
 | Title | the alert name from the table |
 | Advanced Options, When there is no data | Treat missing data as OK |
 | Advanced Options, Renotify | Off |
-| Notifications | `team-chat #analyst-alerts` |
+| Notifications | tick the box next to `team-chat #analyst-alerts` |
 
 Set **no data** to OK. With the default, an hour with no questions counts as 0, and both "below" alerts fire.
 
-![The Alerts list in Langfuse with one alert in the alert state, one warning and one OK](../images/alerts.png)
+![The Alerts list in Langfuse with one alert in the alert state and two OK](../images/alerts.png)
 
 > **Shows:** The three alerts and the state of each.
 

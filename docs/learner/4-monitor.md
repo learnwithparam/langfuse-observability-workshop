@@ -45,17 +45,21 @@ Expect: `answered`, `sql_repairs` and `user_feedback`.
 
 ### Step 3: Build the dashboard
 
-Open **Dashboards**, make a new one and name it `Analyst health`. Filter the dashboard by environment `observability`. Add these widgets.
+Open **Dashboards**, click **New dashboard** and pick **Blank dashboard**. Open the three-dot menu, click **Edit name & description** and name it `Analyst health`. At the top, set **Env** to `observability`.
 
-| Widget | Data | Metric | Filter | Chart |
-|---|---|---|---|---|
-| Questions | Observations | Count | Name = `analyst-question` | Big number |
-| Cost | Observations | Sum of Total cost | | Big number |
-| SQL repairs | Scores (numeric) | Value | Name = `sql_repairs` | Histogram |
-| p95 answer time | Observations | p95 of Latency | Name = `analyst-question` | Line over time |
-| Cost by customer | Observations | Sum of Total cost, by User ID | | Bar |
-| Answered rate | Scores (boolean) | Average of Value | Name = `answered` | Line over time |
-| Helpful rate | Scores (boolean) | Average of Value | Name = `user_feedback` | Line over time |
+For each widget, click **Add your first widget** or **Add widget**, and pick the chart. Type the widget name, then set **From**, **Where**, **Aggregate** and **Group by** as in the table. Click **Add widget** to save it.
+
+| Widget name | Chart | From | Where | Aggregate | Group by |
+|---|---|---|---|---|---|
+| Questions | Big number | Observations | `name:analyst-question` | Count | |
+| Cost | Big number | Observations | | Sum, Total cost | |
+| SQL repairs | Histogram | Scores numeric | `name:sql_repairs` | Histogram, Value | |
+| p95 answer time | Line chart | Observations | `name:analyst-question` | p95, Latency | |
+| Cost by customer | Bar chart | Observations | | Sum, Total cost | User id |
+| Answered rate | Line chart | Scores boolean | `name:answered` | Avg, Value | |
+| Helpful rate | Line chart | Scores boolean | `name:user_feedback` | Avg, Value | |
+
+**Aggregate** starts as one box. Pick what to measure in it, such as **Total cost**. A second box then appears for how to add it up, such as **Sum**.
 
 ![The Analyst health dashboard with seven widgets](../images/analyst-health.png)
 

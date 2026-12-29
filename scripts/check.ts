@@ -15,6 +15,8 @@ const steps: { name: string; offline: boolean; run: () => Promise<unknown> }[] =
     offline: false,
     run: () => $`bun test --path-ignore-patterns '**/agent.test.ts' --path-ignore-patterns '**/e2e.test.ts'`,
   },
+  // The part of the tests that needs no database, so a pull request runs it too.
+  { name: "Script tests", offline: true, run: () => $`bun test scripts` },
   // A copy from learnwithparam/teach. Change it there, then copy.
   {
     name: "Plain writing",

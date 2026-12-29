@@ -60,7 +60,15 @@ bun run setup
 
 Expect: the first time, it writes `.env` and stops. Put your two keys in `.env` and run it again. It ends with `Done.`
 
-3. Start the analyst and open http://localhost:3132.
+3. Check that everything is ready.
+
+```bash
+bun run doctor
+```
+
+Expect: the last line starts with `Ready.` If a line says `FAIL`, the line under it says what to do.
+
+4. Start the analyst and open http://localhost:3132.
 
 ```bash
 bun run dev
@@ -83,6 +91,7 @@ If the [AI evals workshop](https://github.com/learnwithparam/ai-evals-workshop) 
 
 | Command | What it does | Paid |
 |---|---|---|
+| `bun run doctor` | Checks your laptop, and says how to fix each fault | no |
 | `bun run setup` | Starts Langfuse, the database and Team Chat | one tiny call |
 | `bun run dev` | Starts the analyst | per question |
 | `bun run traffic` | Simulated customers ask questions and click Helpful or Not helpful | yes |

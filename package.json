@@ -8,6 +8,7 @@
     "13-marketplace-analyst"
   ],
   "scripts": {
+    "doctor": "bun scripts/doctor.ts",
     "setup": "bun scripts/setup.ts",
     "dev": "bun scripts/dev.ts",
     "seed": "bun run --cwd 13-marketplace-analyst seed",
